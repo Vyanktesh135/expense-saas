@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ user.username }}</h1>
+<p>Your job title: {{ profile.job_title|default:"(none set)" }}</p>
+<p>Use the nav to submit expenses, check your queue, or manage workflows.</p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Approval Queue</h1>
+<table border="1" cellpadding="6">
+  <thead><tr><th>Employee</th><th>Title</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for e in expenses %}
+      <tr>
+        <td>{{ e.employee.username }}</td>
+        <td>{{ e.title }}</td>
+        <td>{{ e.amount }}</td>
+        <td>{{ e.get_status_display }}</td>
+        <td>
+          <form method="post" action="{% url 'approve_expense' e.id %}" style="display:inline">{% csrf_token %}
+            <button type="submit">Approve</button>
+          </form>
+          <form method="post" action="{% url 'reject_expense' e.id %}" style="display:inline">{% csrf_token %}
+            <button type="submit">Reject</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">Nothing to review.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

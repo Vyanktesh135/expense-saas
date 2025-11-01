@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Expense SaaS</title>
+  <link rel="stylesheet" href="/static/base.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Dashboard</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'submit_expense' %}">Submit Expense</a>
+        <a href="{% url 'my_expenses' %}">My Expenses</a>
+        <a href="{% url 'approver_queue' %}">Approver Queue</a>
+        {% if user.is_staff %}<a href="{% url 'workflow_list' %}">Workflows</a>{% endif %}
+        <a href="{% url 'logout' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

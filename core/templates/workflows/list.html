@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Workflows (read-only)</h1>
+<p>Create/edit workflows and steps in the Django Admin for now.</p>
+<ul>
+  {% for wf in workflows %}
+    <li>
+      <strong>{{ wf.job_title }}</strong>:
+      {% for s in wf.steps.all %}
+        {{ s.order }}. {{ s.group.name }}{% if not forloop.last %} → {% endif %}
+      {% endfor %}
+    </li>
+  {% empty %}
+    <li>No workflows yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
